@@ -112,7 +112,7 @@ const headerConfig = {
 
 - const manager = new ComponentManager('namespace');
 
--document.addEventListener('DOMContentLoaded', () => {
+- document.addEventListener('DOMContentLoaded', () => {
 -  manager.initComponents([
 -    headerConfig
 -  ]);
