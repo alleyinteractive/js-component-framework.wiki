@@ -22,8 +22,8 @@ Additionally, the plugins have been removed. Consider using [aria-components](ht
 - const manager = new ComponentManager('namespace');
 
  document.addEventListener('DOMContentLoaded', () => {
--   manager.initComponents([
-+   initComponents([
+-  manager.initComponents([
++  initComponents([
      headerConfig
    ]);
  });
@@ -39,8 +39,8 @@ import Header from './Header';
 
 const headerConfig = {
   name: 'siteHeader',
--  class: Header,
-+  component: Header,
+- class: Header,
++ component: Header,
   querySelector: {
     title: '.site-title',
   },
@@ -64,18 +64,18 @@ export default headerConfig;
 - export default class Header extends Component {
 + export default class Header {
   constructor(config) {
--    super(config);
+-   super(config);
 ```
 
 3. Set any necessary instance properties based on the object passed to the constructor.
 
 ```diff
 export default class Header {
--  constructor(config) {
-+  constructor({ element, children, options }) {
-+    this.element = element;
-+    this.children = children;
-+    this.options = options;
+- constructor(config) {
++ constructor({ element, children, options }) {
++   this.element = element;
++   this.children = children;
++   this.options = options;
 ```
 
 
@@ -116,5 +116,5 @@ const headerConfig = {
 -  manager.initComponents([
 -    headerConfig
 -  ]);
--});
+- });
 ```
